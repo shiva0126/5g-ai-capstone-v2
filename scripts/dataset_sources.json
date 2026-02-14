@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "id": "R4_zenodo_pfcp_ids_2023",
+      "name": "5GC PFCP Intrusion Detection Dataset (Zenodo)",
+      "type": "zenodo",
+      "url": "https://zenodo.org/records/8298571",
+      "notes": "Zenodo landing page. Some records require downloading specific files; script uses existing Balanced_* zips where possible."
+    },
+    {
+      "id": "DLTeamTUC_5GDatasets",
+      "name": "DLTeamTUC/5GDatasets (GitHub)",
+      "type": "git",
+      "url": "https://github.com/DLTeamTUC/5GDatasets.git",
+      "dest": "data/external/5GDatasets",
+      "notes": "Primary labeled CSV set used by dataset_builder.py."
+    },
+    {
+      "id": "zenodo_7888347_balanced_pfcp_tcpip",
+      "name": "5GC PFCP IDS Balanced PFCP APP + Balanced TCP-IP (Zenodo)",
+      "type": "direct",
+      "files": [
+        {
+          "dest": "data/external/Balanced_PFCP_APP_Layer.zip",
+          "url": "https://zenodo.org/records/7888347/files/Balanced%20PFCP%20APP%20Layer.zip?download=1"
+        },
+        {
+          "dest": "data/external/Balanced_TCP_IP_Layer.zip",
+          "url": "https://zenodo.org/records/7888347/files/Balanced%20TCP-IP%20Layer.zip?download=1"
+        }
+      ],
+      "notes": "Already used by scripts/download_datasets.sh."
+    },
+    {
+      "id": "zenodo_13900057_ncsrd_5gddos_mini_tabular",
+      "name": "NCSRD-DS-5GDDoS (mini tabular CSV)",
+      "type": "direct",
+      "files": [
+        {
+          "dest": "data/external/amari_ue_data_mini_tabular.csv",
+          "url": "https://zenodo.org/records/13900057/files/amari_ue_data_mini_tabular.csv?download=1"
+        }
+      ],
+      "notes": "Mostly unlabeled telemetry; included for feature distribution realism."
+    },
+    {
+      "id": "ieee_dataport_eval_5g_ids_2024_R7",
+      "name": "An Evaluation Dataset for 5G Intrusion Detection (IEEE DataPort, 2024)",
+      "type": "manual",
+      "url": "https://ieee-dataport.org/documents/evaluation-dataset-5g-intrusion-detection",
+      "notes": "May require IEEE DataPort login/terms. Download manually and place under data/external/ieee_dataport_R7/."
+    },
+    {
+      "id": "ieee_dataport_5g_traffic_ids_2024_R8",
+      "name": "A 5G Traffic Dataset for Network Intrusion Detection (IEEE DataPort, 2024)",
+      "type": "manual",
+      "url": "https://ieee-dataport.org/documents/5g-traffic-dataset-network-intrusion-detection",
+      "notes": "May require IEEE DataPort login/terms. Download manually and place under data/external/ieee_dataport_R8/."
+    }
+  ]
+}
+

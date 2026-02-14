@@ -1,0 +1,49 @@
+flowchart LR
+  %% CSV-First 5G IDS - System Architecture
+
+  subgraph User["User / Evaluator"]
+    B["Browser"]
+  end
+
+  subgraph UI["React UI (Nginx) :8501"]
+    FE["Dashboard + Datasets + Training + Inference + Evaluation + Jobs + Lab"]
+  end
+
+  subgraph API2["API-2 Orchestrator (FastAPI) :8002"]
+    DS["Dataset Registry (SQLite)"]
+    JM["Job Manager (Async)"]
+    RP["Run Reports (JSON)"]
+    EV["Evidence Pack Builder (ZIP)"]
+  end
+
+  subgraph API1["API-1 ML Service (FastAPI) :8001"]
+    INF["Inference (predict_csv / predict_rows)"]
+    EVAL["Evaluation (evaluate_csv)"]
+    MR["Model Registry + Champion Selection"]
+  end
+
+  subgraph Storage["Storage"]
+    EXT["data/external/*.csv"]
+    RAW["data/raw/master_dataset.parquet"]
+    MOD["models/ (zoo + champion + metrics.json)"]
+    RUNS["data/runs/*.json"]
+    LAB["data/lab_exports/ + evidence uploads"]
+  end
+
+  B --> UI
+  UI -->|/api/*| API2
+  API2 --> DS
+  API2 --> JM
+  API2 --> RP
+  API2 --> EV
+  API2 -->|internal HTTP| API1
+  API1 --> INF
+  API1 --> EVAL
+  API1 --> MR
+
+  DS <--> EXT
+  JM --> RAW
+  MR <--> MOD
+  RP --> RUNS
+  EV --> LAB
+

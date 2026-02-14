@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  participant U as User (UI)
+  participant UI as React UI (Nginx)
+  participant A2 as API-2 Orchestrator
+  participant A1 as API-1 ML Service
+  participant FS as Storage (runs + models)
+
+  U->>UI: Select dataset / upload CSV
+  UI->>A2: POST /runs (or /jobs/*)
+  A2->>A2: Create run_id + persist metadata
+  A2->>A1: POST /predict_csv or /evaluate_csv
+  A1->>A1: Chunked CSV parse + model inference
+  A1-->>A2: Summary + (bounded) sample predictions
+  A2->>FS: Write data/runs/<run_id>.json
+  A2-->>UI: run_id + report summary
+  UI-->>U: Charts/tables + download report
+

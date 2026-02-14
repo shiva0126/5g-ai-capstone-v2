@@ -1,0 +1,32 @@
+erDiagram
+  DATASETS {
+    int id PK
+    string path
+    int size_bytes
+    string sha256
+    string label_hint
+    string created_at
+  }
+
+  RUNS {
+    string run_id PK
+    int dataset_id FK
+    string mode
+    string model_name
+    string created_at
+    string report_path
+  }
+
+  JOBS {
+    string job_id PK
+    string job_type
+    string status
+    string stage
+    float progress
+    string created_at
+    string result_json
+  }
+
+  DATASETS ||--o{ RUNS : "used by"
+  JOBS ||--o{ RUNS : "may produce"
+

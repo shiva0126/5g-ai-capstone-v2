@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0" stop-color="#0b1116"/>
+      <stop offset="1" stop-color="#0f1a22"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="rgba(255,255,255,0.10)"/>
+      <stop offset="1" stop-color="rgba(255,255,255,0.05)"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="520" fill="url(#bg)"/>
+
+  <text x="40" y="54" fill="rgba(255,255,255,0.92)" font-family="Arial" font-size="22" font-weight="700">5G IDS Architecture (CSV-first)</text>
+  <text x="40" y="80" fill="rgba(255,255,255,0.62)" font-family="Arial" font-size="14">React UI → API-2 (orchestration) → API-1 (inference/evaluation) + SQLite dataset registry + jobs + evidence packs</text>
+
+  <rect x="40" y="130" width="300" height="120" rx="16" fill="url(#card)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="70" y="175" fill="rgba(255,255,255,0.92)" font-family="Arial" font-size="16" font-weight="700">React UI (Nginx)</text>
+  <text x="70" y="200" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">Dashboard, Datasets, Inference,</text>
+  <text x="70" y="220" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">Evaluation, Jobs, Lab Console</text>
+
+  <rect x="400" y="110" width="330" height="320" rx="16" fill="url(#card)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="430" y="150" fill="rgba(255,255,255,0.92)" font-family="Arial" font-size="16" font-weight="700">API-2 (FastAPI Orchestrator)</text>
+  <text x="430" y="175" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">/runs, /jobs, /datasets (SQLite)</text>
+  <text x="430" y="195" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">/lab, /lab5g (evidence + packs)</text>
+  <text x="430" y="225" fill="rgba(255,255,255,0.62)" font-family="Arial" font-size="12">Artifacts:</text>
+  <text x="430" y="245" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">data/api2.db (datasets index)</text>
+  <text x="430" y="265" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">data/runs/*.json (run reports)</text>
+  <text x="430" y="285" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">data/evidence/* + evidence_pack.zip</text>
+
+  <rect x="790" y="130" width="270" height="120" rx="16" fill="url(#card)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="820" y="175" fill="rgba(255,255,255,0.92)" font-family="Arial" font-size="16" font-weight="700">API-1 (FastAPI ML)</text>
+  <text x="820" y="200" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">/predict_csv, /evaluate_csv,</text>
+  <text x="820" y="220" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">model zoo + champion selection</text>
+
+  <rect x="40" y="310" width="300" height="120" rx="16" fill="url(#card)" stroke="rgba(255,255,255,0.18)"/>
+  <text x="70" y="355" fill="rgba(255,255,255,0.92)" font-family="Arial" font-size="16" font-weight="700">Datasets (CSV)</text>
+  <text x="70" y="380" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">data/external/*</text>
+  <text x="70" y="400" fill="rgba(255,255,255,0.70)" font-family="Arial" font-size="13">data/lab_exports/*</text>
+
+  <path d="M340 190 L400 190" stroke="rgba(126,240,255,0.75)" stroke-width="3"/>
+  <path d="M730 190 L790 190" stroke="rgba(119,182,255,0.75)" stroke-width="3"/>
+  <path d="M340 370 L400 320" stroke="rgba(39,215,160,0.55)" stroke-width="3"/>
+
+  <text x="356" y="180" fill="rgba(255,255,255,0.66)" font-family="Arial" font-size="12">/api → /api2</text>
+  <text x="742" y="180" fill="rgba(255,255,255,0.66)" font-family="Arial" font-size="12">proxy /api1</text>
+  <text x="350" y="350" fill="rgba(255,255,255,0.66)" font-family="Arial" font-size="12">scan/register</text>
+</svg>
+

@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data and artifacts (keep out of git)
+data/
+models/
+
+# Node build output
+ui-react/node_modules/
+ui-react/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documents / exports (keep reports out of git by default)
+*.docx
+
+# Accidental pip output logs created by a bad install command
+=0.*
+
+# Stray scratch file
+To
+
+# Bootstrap installer script (can be re-downloaded any time)
+get-pip.py

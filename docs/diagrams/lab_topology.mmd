@@ -1,0 +1,37 @@
+flowchart TB
+  %% Lab topology (defensible: evidence-based + simulated experiments)
+
+  subgraph Lab["Phase 1: 5G Testbed (Evidence-Based)"]
+    UE["UERANSIM (UE)"]
+    GNB["srsRAN (gNB)"]
+    CORE["Open5GS (5G Core)"]
+    UPF["UPF + PFCP (N4)"]
+  end
+
+  subgraph Monitor["Monitoring + IDS Platform (This Project)"]
+    EXPORT["Telemetry/flow export -> CSV"]
+    IDS["CSV-First IDS Stack\n(UI + API-2 + API-1)"]
+    EVID["Evidence uploads\n(logs/screenshots)"]
+  end
+
+  UE --> GNB
+  GNB --> CORE
+  CORE --> UPF
+
+  CORE --> EXPORT
+  UPF --> EXPORT
+  EXPORT --> IDS
+  EVID --> IDS
+
+  subgraph Phase2["Phase 2: Simulated Attacks (Dataset-Driven)"]
+    D1["Flooding CSVs"]
+    D2["Fuzzing CSVs"]
+    D3["Replay CSVs"]
+    D4["PFCP-abuse CSVs"]
+  end
+
+  D1 --> IDS
+  D2 --> IDS
+  D3 --> IDS
+  D4 --> IDS
+

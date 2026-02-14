@@ -1,0 +1,71 @@
+services:
+  api1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: capstone_api1
+    command: >-
+      python -m uvicorn src.api.main:app
+      --host 0.0.0.0
+      --port 8001
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./models:/app/models:ro
+    restart: unless-stopped
+
+  api2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: capstone_api2
+    command: >-
+      python -m uvicorn src.api2.main:app
+      --host 0.0.0.0
+      --port 8002
+    environment:
+      API1_BASE_URL: http://api1:8001
+      API1_PREDICT_PATH: /predict_csv
+      API2_RUNS_DIR: /app/data/runs
+      API2_TIMEOUT_SECONDS: "3600"
+    depends_on:
+      - api1
+    ports:
+      - "8002:8002"
+    volumes:
+      # Persist API-2 artifacts: sqlite db, uploads, run reports, lab exports, etc.
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: capstone_ui
+    depends_on:
+      - api2
+    ports:
+      - "8501:80"
+    restart: unless-stopped
+
+  ui_streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: capstone_ui_streamlit
+    command: >-
+      python -m streamlit run src/ui/app.py
+      --server.port 8501
+      --server.address 0.0.0.0
+      --server.maxUploadSize 5000
+      --browser.gatherUsageStats false
+    environment:
+      API2_BASE_URL: http://api2:8002
+    depends_on:
+      - api2
+    ports:
+      - "8502:8501"
+    volumes:
+      - ./data:/app/data:ro
+    restart: unless-stopped

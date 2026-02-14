@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <style>
+      .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .small { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .label { font: 700 14px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .text  { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .box   { fill: #ffffff; stroke: #0f172a; stroke-width: 1.2; rx: 12; ry: 12; }
+      .zone  { fill: #f8fafc; stroke: #0f172a; stroke-width: 1.2; rx: 14; ry: 14; }
+      .arrow { stroke: #0f172a; stroke-width: 1.6; fill: none; marker-end: url(#mEnd); }
+    </style>
+    <marker id="mEnd" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="60" class="title">API-2 SQLite Schema (Conceptual)</text>
+  <text x="40" y="88" class="small">Conceptual schema for dataset registry, jobs, and run reports.</text>
+
+  <rect x="40" y="120" width="1120" height="380" class="zone"/>
+
+  <!-- datasets -->
+  <rect x="90" y="180" width="320" height="240" class="box"/>
+  <text x="110" y="210" class="label">datasets</text>
+  <text x="110" y="240" class="text">id (PK)</text>
+  <text x="110" y="264" class="text">path</text>
+  <text x="110" y="288" class="text">size_bytes</text>
+  <text x="110" y="312" class="text">sha256</text>
+  <text x="110" y="336" class="text">label_hint</text>
+  <text x="110" y="360" class="text">created_at</text>
+
+  <!-- runs -->
+  <rect x="440" y="180" width="320" height="240" class="box"/>
+  <text x="460" y="210" class="label">runs</text>
+  <text x="460" y="240" class="text">run_id (PK)</text>
+  <text x="460" y="264" class="text">dataset_id (FK)</text>
+  <text x="460" y="288" class="text">mode</text>
+  <text x="460" y="312" class="text">model_name</text>
+  <text x="460" y="336" class="text">created_at</text>
+  <text x="460" y="360" class="text">report_path</text>
+
+  <!-- jobs -->
+  <rect x="790" y="180" width="320" height="240" class="box"/>
+  <text x="810" y="210" class="label">jobs</text>
+  <text x="810" y="240" class="text">job_id (PK)</text>
+  <text x="810" y="264" class="text">job_type</text>
+  <text x="810" y="288" class="text">status</text>
+  <text x="810" y="312" class="text">stage</text>
+  <text x="810" y="336" class="text">progress</text>
+  <text x="810" y="360" class="text">result_json</text>
+
+  <!-- relations -->
+  <path d="M 410 300 L 440 300" class="arrow"/>
+  <text x="415" y="286" class="small">datasets.id → runs.dataset_id</text>
+
+  <path d="M 760 300 L 790 300" class="arrow"/>
+  <text x="765" y="286" class="small">jobs may produce runs</text>
+</svg>
+

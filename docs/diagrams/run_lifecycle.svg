@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <style>
+      .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .label { font: 600 14px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .text  { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .small { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .box   { fill: #ffffff; stroke: #0f172a; stroke-width: 1.2; rx: 10; ry: 10; }
+      .box2  { fill: #f8fafc; stroke: #0f172a; stroke-width: 1.2; rx: 10; ry: 10; }
+      .arrow { stroke: #0f172a; stroke-width: 1.6; fill: none; marker-end: url(#mEnd); }
+    </style>
+    <marker id="mEnd" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="560" fill="#ffffff"/>
+  <text x="40" y="60" class="title">Run Lifecycle (Inference / Evaluation)</text>
+  <text x="40" y="88" class="small">Use this figure where the report mentions “Run lifecycle” and “audit-friendly run reports”.</text>
+
+  <!-- Actors -->
+  <rect x="60" y="140" width="220" height="86" class="box"/>
+  <text x="80" y="170" class="label">User (Evaluator)</text>
+  <text x="80" y="194" class="text">Select dataset / upload CSV</text>
+
+  <rect x="320" y="140" width="220" height="86" class="box2"/>
+  <text x="340" y="170" class="label">React UI</text>
+  <text x="340" y="194" class="text">/api → API-2</text>
+
+  <rect x="580" y="140" width="260" height="86" class="box"/>
+  <text x="600" y="170" class="label">API-2 Orchestrator</text>
+  <text x="600" y="194" class="text">Create run_id, job, persist report</text>
+
+  <rect x="880" y="140" width="260" height="86" class="box2"/>
+  <text x="900" y="170" class="label">API-1 ML Service</text>
+  <text x="900" y="194" class="text">Chunked parse + predict/evaluate</text>
+
+  <!-- Steps -->
+  <path d="M 280 182 L 320 182" class="arrow"/>
+  <text x="290" y="168" class="small">1</text>
+
+  <path d="M 540 182 L 580 182" class="arrow"/>
+  <text x="550" y="168" class="small">2</text>
+
+  <path d="M 840 182 L 880 182" class="arrow"/>
+  <text x="850" y="168" class="small">3</text>
+
+  <path d="M 880 230 C 760 310, 700 310, 580 230" class="arrow"/>
+  <text x="740" y="290" class="small">4  (summary + bounded samples)</text>
+
+  <!-- Storage -->
+  <rect x="580" y="320" width="560" height="160" class="box"/>
+  <text x="600" y="352" class="label">Artifacts (Stored)</text>
+  <text x="600" y="378" class="text">data/runs/&lt;run_id&gt;.json (metrics, class distribution, samples)</text>
+  <text x="600" y="402" class="text">evidence_pack.zip (optional: checklist + uploaded logs/screenshots)</text>
+  <text x="600" y="426" class="text">models/ (champion + zoo + metrics.json)</text>
+
+  <path d="M 710 226 L 710 320" class="arrow"/>
+  <text x="720" y="280" class="small">5</text>
+
+  <path d="M 580 362 C 520 450, 460 450, 420 226" class="arrow"/>
+  <text x="480" y="460" class="small">6  (UI fetches report → charts/tables)</text>
+</svg>
+

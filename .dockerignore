@@ -1,0 +1,16 @@
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+
+# Large datasets/artifacts mounted at runtime
+data/external/
+data/raw/
+models/
+
+# Local tooling noise
+get-pip.py
+*.log
+/tmp/

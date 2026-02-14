@@ -1,0 +1,20 @@
+flowchart TD
+  %% Training pipeline (supervised + semi-supervised)
+
+  A["CSV Sources (data/external/)"] --> B["Dataset Scan + Registry (API-2)"]
+  B --> C["Dataset Builder (pipeline/dataset_builder.py)"]
+  C --> D["Master Dataset (data/raw/master_dataset.parquet)"]
+
+  D --> E["Train Model Zoo (training/train_model_zoo.py)"]
+  E --> F["RF / XGBoost / MLP metrics.json"]
+  F --> G["Champion Selection (macro-F1 + attack recall)"]
+  G --> H["Deploy Champion to models/"]
+
+  D --> I["Semi-Supervised Self-Training (training/train_semisupervised.py)"]
+  I --> J["SelfTrainingClassifier (RF base)"]
+  J --> K["self_training_rf.joblib + metrics.json"]
+
+  H --> L["API-1 Reload Models (/reload_models)"]
+  K --> L
+  L --> M["Inference / Evaluation Runs"]
+

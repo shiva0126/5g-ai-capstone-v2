@@ -1,0 +1,28 @@
+flowchart LR
+  %% Data flow for inference/evaluation + evidence
+
+  subgraph Inputs
+    CSV["CSV (upload or dataset path)"]
+    META["Run config (mode/model/threshold policy)"]
+  end
+
+  subgraph Processing
+    A2["API-2: validate + route"]
+    A1["API-1: chunked parse + predict/evaluate"]
+  end
+
+  subgraph Outputs
+    REP["Run report JSON\n(metrics + class dist + samples)"]
+    ZIP["Evidence pack ZIP\n(report + checklist + uploads)"]
+    UI["UI charts + tables"]
+  end
+
+  CSV --> A2
+  META --> A2
+  A2 --> A1
+  A1 --> A2
+  A2 --> REP
+  A2 --> ZIP
+  REP --> UI
+  ZIP --> UI
+
