@@ -2,6 +2,10 @@
 
 CSV-first 5G intrusion detection project built from scratch (no reuse of prior dashboard code).
 
+## Market Review
+- Repo market review: `docs/MARKET_REVIEW.md`
+- Portfolio market review: `/home/shetty/market-review/PORTFOLIO_MARKET_REVIEW.md`
+
 ## Implemented
 - New architecture and tech stack docs.
 - Dataset ingestion from multiple public sources.
